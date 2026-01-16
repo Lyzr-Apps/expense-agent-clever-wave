@@ -1,0 +1,203 @@
+{
+  "workflow_name": "Expense Management Automation Platform",
+  "version": "1.0.0",
+  "created_at": "2026-01-16",
+  "nodes": [
+    {
+      "id": "input_node",
+      "type": "Input",
+      "label": "Expense Submission",
+      "nodeCategory": "input",
+      "position": {"x": 100, "y": 200}
+    },
+    {
+      "id": "expense_validation_manager",
+      "type": "Agent",
+      "label": "Expense Validation Manager",
+      "nodeCategory": "agent",
+      "agent_id": "696a33a09ea90559bbf3e9d2",
+      "position": {"x": 350, "y": 200}
+    },
+    {
+      "id": "receipt_ocr_agent",
+      "type": "Agent",
+      "label": "Receipt OCR Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696a33299ea90559bbf3e9ab",
+      "position": {"x": 600, "y": 50}
+    },
+    {
+      "id": "policy_compliance_agent",
+      "type": "Agent",
+      "label": "Policy Compliance Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696a33429ea90559bbf3e9bc",
+      "position": {"x": 600, "y": 150}
+    },
+    {
+      "id": "fraud_detection_agent",
+      "type": "Agent",
+      "label": "Fraud Detection Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696a335ea5272eccb326c716",
+      "position": {"x": 600, "y": 250}
+    },
+    {
+      "id": "employee_eligibility_agent",
+      "type": "Agent",
+      "label": "Employee Eligibility Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696a33799ea90559bbf3e9cd",
+      "position": {"x": 600, "y": 350}
+    },
+    {
+      "id": "validation_output",
+      "type": "Output",
+      "label": "Validation Result",
+      "nodeCategory": "end",
+      "position": {"x": 850, "y": 200}
+    },
+    {
+      "id": "manager_review_input",
+      "type": "Input",
+      "label": "Manager Review Decision",
+      "nodeCategory": "input",
+      "position": {"x": 100, "y": 500}
+    },
+    {
+      "id": "manager_decision_agent",
+      "type": "Agent",
+      "label": "Manager Decision Agent",
+      "nodeCategory": "agent",
+      "agent_id": "696a33bd9ea90559bbf3e9d3",
+      "position": {"x": 350, "y": 500}
+    },
+    {
+      "id": "decision_output",
+      "type": "Output",
+      "label": "Final Decision",
+      "nodeCategory": "end",
+      "position": {"x": 600, "y": 500}
+    }
+  ],
+  "edges": [
+    {
+      "id": "e1",
+      "source": "input_node",
+      "target": "expense_validation_manager"
+    },
+    {
+      "id": "e2",
+      "source": "expense_validation_manager",
+      "target": "receipt_ocr_agent"
+    },
+    {
+      "id": "e3",
+      "source": "expense_validation_manager",
+      "target": "policy_compliance_agent"
+    },
+    {
+      "id": "e4",
+      "source": "expense_validation_manager",
+      "target": "fraud_detection_agent"
+    },
+    {
+      "id": "e5",
+      "source": "expense_validation_manager",
+      "target": "employee_eligibility_agent"
+    },
+    {
+      "id": "e6",
+      "source": "receipt_ocr_agent",
+      "target": "validation_output"
+    },
+    {
+      "id": "e7",
+      "source": "policy_compliance_agent",
+      "target": "validation_output"
+    },
+    {
+      "id": "e8",
+      "source": "fraud_detection_agent",
+      "target": "validation_output"
+    },
+    {
+      "id": "e9",
+      "source": "employee_eligibility_agent",
+      "target": "validation_output"
+    },
+    {
+      "id": "e10",
+      "source": "manager_review_input",
+      "target": "manager_decision_agent"
+    },
+    {
+      "id": "e11",
+      "source": "manager_decision_agent",
+      "target": "decision_output"
+    }
+  ],
+  "agents": [
+    {
+      "agent_id": "696a33a09ea90559bbf3e9d2",
+      "name": "Expense Validation Manager",
+      "type": "Manager",
+      "description": "Coordinates all validation sub-agents, aggregates results from receipt analysis, policy checks, fraud detection, and eligibility verification to produce comprehensive validation decision with confidence score",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2,
+      "managed_agents": [
+        "696a33299ea90559bbf3e9ab",
+        "696a33429ea90559bbf3e9bc",
+        "696a335ea5272eccb326c716",
+        "696a33799ea90559bbf3e9cd"
+      ]
+    },
+    {
+      "agent_id": "696a33299ea90559bbf3e9ab",
+      "name": "Receipt OCR Agent",
+      "type": "Sub-Agent",
+      "description": "Extracts structured data from receipt images including vendor name, date, amount, location, line items, and payment method using vision capabilities",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.1
+    },
+    {
+      "agent_id": "696a33429ea90559bbf3e9bc",
+      "name": "Policy Compliance Agent",
+      "type": "Sub-Agent",
+      "description": "Validates extracted expense data against internal expense policies and regulations, checking category limits, eligible expense types, and documentation requirements",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2
+    },
+    {
+      "agent_id": "696a335ea5272eccb326c716",
+      "name": "Fraud Detection Agent",
+      "type": "Sub-Agent",
+      "description": "Analyzes receipt authenticity by checking for image manipulation, verifying vendor existence, validating receipt format consistency, and cross-referencing location/time data",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.1
+    },
+    {
+      "agent_id": "696a33799ea90559bbf3e9cd",
+      "name": "Employee Eligibility Agent",
+      "type": "Sub-Agent",
+      "description": "Verifies employee-specific expense eligibility based on work location, travel status, meal allowances, and role-based permissions from employee database",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2
+    },
+    {
+      "agent_id": "696a33bd9ea90559bbf3e9d3",
+      "name": "Manager Decision Agent",
+      "type": "Independent",
+      "description": "Processes manager's approval or rejection decision for flagged expenses, records final status with reasoning, and triggers reimbursement or notification workflows",
+      "model": "gpt-4.1",
+      "provider": "OpenAI",
+      "temperature": 0.2,
+      "tools": ["gmail"]
+    }
+  ]
+}

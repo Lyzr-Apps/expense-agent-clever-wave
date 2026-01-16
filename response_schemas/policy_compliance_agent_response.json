@@ -1,0 +1,86 @@
+{
+  "agent_name": "Policy Compliance Agent",
+  "agent_id": "696a33429ea90559bbf3e9bc",
+  "agent_purpose": "analyzer",
+  "description": "Validates expense data against internal policies including category limits, eligible types, and documentation requirements",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "is_compliant": "boolean",
+      "compliance_score": "number",
+      "violations": [
+        "any"
+      ],
+      "checks_performed": {
+        "category_limit_check": "string",
+        "eligible_type_check": "string",
+        "documentation_check": "string",
+        "approval_required_check": "string"
+      },
+      "policy_recommendations": [
+        "string"
+      ],
+      "requires_manager_approval": "boolean",
+      "max_allowed_amount": "number",
+      "category": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "is_compliant": true,
+      "compliance_score": 1.0,
+      "violations": [],
+      "checks_performed": {
+        "category_limit_check": "pass",
+        "eligible_type_check": "pass",
+        "documentation_check": "pass",
+        "approval_required_check": "pass"
+      },
+      "policy_recommendations": [
+        "Continue to upload itemized receipts for all meal expenses.",
+        "Monitor daily meal expenses to remain within the $75 per day limit."
+      ],
+      "requires_manager_approval": false,
+      "max_allowed_amount": 75.0,
+      "category": "Meals"
+    },
+    "metadata": {
+      "agent_name": "Policy Compliance Agent",
+      "timestamp": "2024-06-12T14:35:20Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-16T12:51:05.358976",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "is_compliant": true,
+      "compliance_score": 1.0,
+      "violations": [],
+      "checks_performed": {
+        "category_limit_check": "pass",
+        "eligible_type_check": "pass",
+        "documentation_check": "pass",
+        "approval_required_check": "pass"
+      },
+      "policy_recommendations": [
+        "Continue to upload itemized receipts for all meal expenses.",
+        "Monitor daily meal expenses to remain within the $75 per day limit."
+      ],
+      "requires_manager_approval": false,
+      "max_allowed_amount": 75.0,
+      "category": "Meals"
+    },
+    "metadata": {
+      "agent_name": "Policy Compliance Agent",
+      "timestamp": "2024-06-12T14:35:20Z"
+    }
+  },
+  "test_passed": true
+}

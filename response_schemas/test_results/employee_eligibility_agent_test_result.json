@@ -1,0 +1,49 @@
+{
+  "agent_name": "Employee Eligibility Agent",
+  "agent_id": "696a33799ea90559bbf3e9cd",
+  "test_message": "Check eligibility: Employee: John Doe, Department: Sales, Location: New York Office, Travel Status: On Business Trip, Expense Category: Hotel, Amount: $180.00",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-16T12:51:13.453176",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "is_eligible": true,
+      "eligibility_score": 1.0,
+      "eligibility_checks": {
+        "employment_status_check": "pass",
+        "role_permissions_check": "pass",
+        "location_authorization_check": "pass",
+        "travel_approval_check": "pass",
+        "allowance_limit_check": "pass"
+      },
+      "employee_profile": {
+        "employee_id": "john_doe",
+        "department": "Sales",
+        "role": "Sales Representative",
+        "employment_status": "active",
+        "work_location": "New York Office",
+        "travel_authorized": true
+      },
+      "allowances": {
+        "daily_meal_allowance": 60,
+        "remaining_meal_allowance": 60,
+        "travel_budget_remaining": 1500,
+        "category_specific_limits": {
+          "Hotel": 200
+        }
+      },
+      "restrictions": [],
+      "recommendations": [
+        "Retain hotel invoice and submit with the expense report.",
+        "Ensure the expense report includes business trip itinerary for audit compliance."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Employee Eligibility Agent",
+      "timestamp": "2024-06-14T13:22:41Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"is_eligible\": true,\n    \"eligibility_score\": 1.0,\n    \"eligibility_checks\": {\n      \"employment_status_check\": \"pass\",\n      \"role_permissions_check\": \"pass\",\n      \"location_authorization_check\": \"pass\",\n      \"travel_approval_check\": \"pass\",\n      \"allowance_limit_check\": \"pass\"\n    },\n    \"employee_profile\": {\n      \"employee_id\": \"john_doe\",\n      \"department\": \"Sales\",\n      \"role\": \"Sales Representative\",\n      \"employment_status\": \"active\",\n      \"work_location\": \"New York Office\",\n      \"travel_authorized\": true\n    },\n    \"allowances\": {\n      \"daily_meal_allowance\": 60,\n      \"remaining_meal_allowance\": 60,\n      \"travel_budget_remaining\": 1500,\n      \"category_specific_limits\": {\n        \"Hotel\": 200\n      }\n    },\n    \"restrictions\": [],\n    \"recommendations\": [\n      \"Retain hotel invoice and submit with the expense report.\",\n      \"Ensure the expense report includes business trip itinerary for audit compliance.\"\n    ]\n  },\n  \"metadata\": {\n    \"agent_name\": \"Employee Eligibility Agent\",\n    \"timestamp\": \"2024-06-14T13:22:41Z\"\n  }\n}"
+}

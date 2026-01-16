@@ -1,0 +1,92 @@
+{
+  "workflow_name": "Expense Management Automation Platform",
+  "created_at": "2026-01-16",
+  "total_agents": 6,
+  "agents": {
+    "manager_agents": [
+      {
+        "name": "Expense Validation Manager",
+        "agent_id": "696a33a09ea90559bbf3e9d2",
+        "type": "Manager",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "sub_agents": [
+          "696a33299ea90559bbf3e9ab",
+          "696a33429ea90559bbf3e9bc",
+          "696a335ea5272eccb326c716",
+          "696a33799ea90559bbf3e9cd"
+        ],
+        "trigger": "Submit Expense button on Upload Screen"
+      }
+    ],
+    "sub_agents": [
+      {
+        "name": "Receipt OCR Agent",
+        "agent_id": "696a33299ea90559bbf3e9ab",
+        "type": "Sub-Agent",
+        "model": "gpt-4.1",
+        "temperature": 0.1,
+        "parent_manager": "696a33a09ea90559bbf3e9d2"
+      },
+      {
+        "name": "Policy Compliance Agent",
+        "agent_id": "696a33429ea90559bbf3e9bc",
+        "type": "Sub-Agent",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "parent_manager": "696a33a09ea90559bbf3e9d2"
+      },
+      {
+        "name": "Fraud Detection Agent",
+        "agent_id": "696a335ea5272eccb326c716",
+        "type": "Sub-Agent",
+        "model": "gpt-4.1",
+        "temperature": 0.1,
+        "parent_manager": "696a33a09ea90559bbf3e9d2"
+      },
+      {
+        "name": "Employee Eligibility Agent",
+        "agent_id": "696a33799ea90559bbf3e9cd",
+        "type": "Sub-Agent",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "parent_manager": "696a33a09ea90559bbf3e9d2"
+      }
+    ],
+    "independent_agents": [
+      {
+        "name": "Manager Decision Agent",
+        "agent_id": "696a33bd9ea90559bbf3e9d3",
+        "type": "Independent",
+        "model": "gpt-4.1",
+        "temperature": 0.2,
+        "tools": ["gmail"],
+        "trigger": "Approve/Reject buttons on Review Screen"
+      }
+    ]
+  },
+  "workflow_structure": {
+    "validation_flow": {
+      "entry_point": "Expense Validation Manager (696a33a09ea90559bbf3e9d2)",
+      "sub_agents": [
+        "Receipt OCR Agent (696a33299ea90559bbf3e9ab)",
+        "Policy Compliance Agent (696a33429ea90559bbf3e9bc)",
+        "Fraud Detection Agent (696a335ea5272eccb326c716)",
+        "Employee Eligibility Agent (696a33799ea90559bbf3e9cd)"
+      ],
+      "output": "Validation Result"
+    },
+    "decision_flow": {
+      "entry_point": "Manager Decision Agent (696a33bd9ea90559bbf3e9d3)",
+      "output": "Final Decision"
+    }
+  },
+  "response_schemas": [
+    "response_schemas/receipt_ocr_agent_response.json",
+    "response_schemas/policy_compliance_agent_response.json",
+    "response_schemas/fraud_detection_agent_response.json",
+    "response_schemas/employee_eligibility_agent_response.json",
+    "response_schemas/expense_validation_manager_response.json",
+    "response_schemas/manager_decision_agent_response.json"
+  ]
+}

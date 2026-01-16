@@ -1,0 +1,36 @@
+{
+  "agent_name": "Fraud Detection Agent",
+  "agent_id": "696a335ea5272eccb326c716",
+  "test_message": "Analyze this receipt for fraud: Vendor: Amazon Inc, Amount: $250.00, Location: Seattle WA, Receipt Format: Standard PDF, Transaction Time: 14:30 PST",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-16T12:51:09.253806",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "is_authentic": true,
+      "fraud_risk_score": 0.1,
+      "fraud_indicators": [],
+      "verification_checks": {
+        "image_integrity_check": "pass",
+        "vendor_verification_check": "pass",
+        "format_consistency_check": "pass",
+        "location_verification_check": "pass",
+        "duplicate_detection_check": "pass"
+      },
+      "vendor_details": {
+        "vendor_verified": true,
+        "business_exists": true,
+        "location_matches": true
+      },
+      "recommended_action": "approve",
+      "investigator_notes": "Receipt appears to be authentic. Amazon Inc. is a verified business with local presence in Seattle, WA. Format is standard for Amazon receipts, transaction time is reasonable, and no indications of manipulation or duplication detected."
+    },
+    "metadata": {
+      "agent_name": "Fraud Detection Agent",
+      "timestamp": "2024-06-16T03:29:18Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"is_authentic\": true,\n    \"fraud_risk_score\": 0.1,\n    \"fraud_indicators\": [],\n    \"verification_checks\": {\n      \"image_integrity_check\": \"pass\",\n      \"vendor_verification_check\": \"pass\",\n      \"format_consistency_check\": \"pass\",\n      \"location_verification_check\": \"pass\",\n      \"duplicate_detection_check\": \"pass\"\n    },\n    \"vendor_details\": {\n      \"vendor_verified\": true,\n      \"business_exists\": true,\n      \"location_matches\": true\n    },\n    \"recommended_action\": \"approve\",\n    \"investigator_notes\": \"Receipt appears to be authentic. Amazon Inc. is a verified business with local presence in Seattle, WA. Format is standard for Amazon receipts, transaction time is reasonable, and no indications of manipulation or duplication detected.\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Fraud Detection Agent\",\n    \"timestamp\": \"2024-06-16T03:29:18Z\"\n  }\n}"
+}

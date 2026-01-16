@@ -1,0 +1,90 @@
+{
+  "agent_name": "Fraud Detection Agent",
+  "agent_id": "696a335ea5272eccb326c716",
+  "agent_purpose": "analyzer",
+  "description": "Analyzes receipt authenticity through image manipulation detection, vendor verification, format consistency checks, and location/time validation",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "is_authentic": "boolean",
+      "fraud_risk_score": "number",
+      "fraud_indicators": [
+        "any"
+      ],
+      "verification_checks": {
+        "image_integrity_check": "string",
+        "vendor_verification_check": "string",
+        "format_consistency_check": "string",
+        "location_verification_check": "string",
+        "duplicate_detection_check": "string"
+      },
+      "vendor_details": {
+        "vendor_verified": "boolean",
+        "business_exists": "boolean",
+        "location_matches": "boolean"
+      },
+      "recommended_action": "string",
+      "investigator_notes": "string"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "is_authentic": true,
+      "fraud_risk_score": 0.1,
+      "fraud_indicators": [],
+      "verification_checks": {
+        "image_integrity_check": "pass",
+        "vendor_verification_check": "pass",
+        "format_consistency_check": "pass",
+        "location_verification_check": "pass",
+        "duplicate_detection_check": "pass"
+      },
+      "vendor_details": {
+        "vendor_verified": true,
+        "business_exists": true,
+        "location_matches": true
+      },
+      "recommended_action": "approve",
+      "investigator_notes": "Receipt appears to be authentic. Amazon Inc. is a verified business with local presence in Seattle, WA. Format is standard for Amazon receipts, transaction time is reasonable, and no indications of manipulation or duplication detected."
+    },
+    "metadata": {
+      "agent_name": "Fraud Detection Agent",
+      "timestamp": "2024-06-16T03:29:18Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-16T12:51:09.254457",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "is_authentic": true,
+      "fraud_risk_score": 0.1,
+      "fraud_indicators": [],
+      "verification_checks": {
+        "image_integrity_check": "pass",
+        "vendor_verification_check": "pass",
+        "format_consistency_check": "pass",
+        "location_verification_check": "pass",
+        "duplicate_detection_check": "pass"
+      },
+      "vendor_details": {
+        "vendor_verified": true,
+        "business_exists": true,
+        "location_matches": true
+      },
+      "recommended_action": "approve",
+      "investigator_notes": "Receipt appears to be authentic. Amazon Inc. is a verified business with local presence in Seattle, WA. Format is standard for Amazon receipts, transaction time is reasonable, and no indications of manipulation or duplication detected."
+    },
+    "metadata": {
+      "agent_name": "Fraud Detection Agent",
+      "timestamp": "2024-06-16T03:29:18Z"
+    }
+  },
+  "test_passed": true
+}

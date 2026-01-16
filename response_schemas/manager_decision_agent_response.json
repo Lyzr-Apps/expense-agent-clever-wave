@@ -1,0 +1,73 @@
+{
+  "agent_name": "Manager Decision Agent",
+  "agent_id": "696a33bd9ea90559bbf3e9d3",
+  "agent_purpose": "assistant",
+  "description": "Processes manager approval/rejection decisions, records audit trail, and sends notification emails via Gmail",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "decision": "string",
+      "expense_id": "string",
+      "amount": "number",
+      "category": "string",
+      "reasoning": "string",
+      "policy_references": [
+        "string"
+      ],
+      "conditions": [
+        "any"
+      ],
+      "alternative_suggestions": [
+        "any"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "decision": "approved",
+      "expense_id": "EXP-2024-001",
+      "amount": 200.0,
+      "category": "Lodging",
+      "reasoning": "The expense is within reasonable limits for lodging, the business purpose is valid, and all required supporting documentation has been provided. The claim adheres to company expense policy for lodging expenses.",
+      "policy_references": [
+        "Travel & Lodging Policy Section 3.2: Lodging expenses within $300 per night limit",
+        "Expense Documentation Policy Section 2.1: Submission of itemized receipts"
+      ],
+      "conditions": [],
+      "alternative_suggestions": []
+    },
+    "metadata": {
+      "agent_name": "Manager Decision Agent",
+      "timestamp": "2024-06-13T14:27:36Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-16T12:54:45.641875",
+  "test_message_used": "Hello, provide a sample response",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "decision": "approved",
+      "expense_id": "EXP-2024-001",
+      "amount": 200.0,
+      "category": "Lodging",
+      "reasoning": "The expense is within reasonable limits for lodging, the business purpose is valid, and all required supporting documentation has been provided. The claim adheres to company expense policy for lodging expenses.",
+      "policy_references": [
+        "Travel & Lodging Policy Section 3.2: Lodging expenses within $300 per night limit",
+        "Expense Documentation Policy Section 2.1: Submission of itemized receipts"
+      ],
+      "conditions": [],
+      "alternative_suggestions": []
+    },
+    "metadata": {
+      "agent_name": "Manager Decision Agent",
+      "timestamp": "2024-06-13T14:27:36Z"
+    }
+  },
+  "test_passed": true
+}

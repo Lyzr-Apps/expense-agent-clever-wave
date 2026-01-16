@@ -1,0 +1,43 @@
+{
+  "agent_name": "Receipt OCR Agent",
+  "agent_id": "696a33299ea90559bbf3e9ab",
+  "test_message": "Extract data from this receipt: Starbucks Coffee, Date: 2024-01-15, Total: $12.50, Payment: Visa ending 4532, Items: 2x Latte ($5.50 each), 1x Croissant ($1.50)",
+  "expected_purpose": "parser",
+  "timestamp": "2026-01-16T12:51:01.930142",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "vendor_name": "Starbucks Coffee",
+      "vendor_location": null,
+      "transaction_date": "2024-01-15",
+      "transaction_time": null,
+      "total_amount": 12.5,
+      "currency": "USD",
+      "payment_method": "Credit Card (Visa ending 4532)",
+      "line_items": [
+        {
+          "description": "Latte",
+          "quantity": 2,
+          "unit_price": 5.5,
+          "total_price": 11.0
+        },
+        {
+          "description": "Croissant",
+          "quantity": 1,
+          "unit_price": 1.5,
+          "total_price": 1.5
+        }
+      ],
+      "tax_amount": 0.0,
+      "receipt_number": null,
+      "confidence_score": 0.98
+    },
+    "metadata": {
+      "agent_name": "Receipt OCR Agent",
+      "timestamp": "2024-06-13T22:10:11Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"vendor_name\": \"Starbucks Coffee\",\n    \"vendor_location\": null,\n    \"transaction_date\": \"2024-01-15\",\n    \"transaction_time\": null,\n    \"total_amount\": 12.50,\n    \"currency\": \"USD\",\n    \"payment_method\": \"Credit Card (Visa ending 4532)\",\n    \"line_items\": [\n      {\n        \"description\": \"Latte\",\n        \"quantity\": 2,\n        \"unit_price\": 5.50,\n        \"total_price\": 11.00\n      },\n      {\n        \"description\": \"Croissant\",\n        \"quantity\": 1,\n        \"unit_price\": 1.50,\n        \"total_price\": 1.50\n      }\n    ],\n    \"tax_amount\": 0.00,\n    \"receipt_number\": null,\n    \"confidence_score\": 0.98\n  },\n  \"metadata\": {\n    \"agent_name\": \"Receipt OCR Agent\",\n    \"timestamp\": \"2024-06-13T22:10:11Z\"\n  }\n}"
+}

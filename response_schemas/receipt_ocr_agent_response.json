@@ -1,0 +1,103 @@
+{
+  "agent_name": "Receipt OCR Agent",
+  "agent_id": "696a33299ea90559bbf3e9ab",
+  "agent_purpose": "parser",
+  "description": "Extracts structured receipt data including vendor, transaction details, line items, and payment information from receipt images",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "vendor_name": "string",
+      "vendor_location": "null",
+      "transaction_date": "string",
+      "transaction_time": "null",
+      "total_amount": "number",
+      "currency": "string",
+      "payment_method": "string",
+      "line_items": [
+        {
+          "description": "string",
+          "quantity": "number",
+          "unit_price": "number",
+          "total_price": "number"
+        }
+      ],
+      "tax_amount": "number",
+      "receipt_number": "null",
+      "confidence_score": "number"
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "vendor_name": "Starbucks Coffee",
+      "vendor_location": null,
+      "transaction_date": "2024-01-15",
+      "transaction_time": null,
+      "total_amount": 12.5,
+      "currency": "USD",
+      "payment_method": "Credit Card (Visa ending 4532)",
+      "line_items": [
+        {
+          "description": "Latte",
+          "quantity": 2,
+          "unit_price": 5.5,
+          "total_price": 11.0
+        },
+        {
+          "description": "Croissant",
+          "quantity": 1,
+          "unit_price": 1.5,
+          "total_price": 1.5
+        }
+      ],
+      "tax_amount": 0.0,
+      "receipt_number": null,
+      "confidence_score": 0.98
+    },
+    "metadata": {
+      "agent_name": "Receipt OCR Agent",
+      "timestamp": "2024-06-13T22:10:11Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-16T12:51:01.934060",
+  "test_message_used": "Parse this sample text for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "vendor_name": "Starbucks Coffee",
+      "vendor_location": null,
+      "transaction_date": "2024-01-15",
+      "transaction_time": null,
+      "total_amount": 12.5,
+      "currency": "USD",
+      "payment_method": "Credit Card (Visa ending 4532)",
+      "line_items": [
+        {
+          "description": "Latte",
+          "quantity": 2,
+          "unit_price": 5.5,
+          "total_price": 11.0
+        },
+        {
+          "description": "Croissant",
+          "quantity": 1,
+          "unit_price": 1.5,
+          "total_price": 1.5
+        }
+      ],
+      "tax_amount": 0.0,
+      "receipt_number": null,
+      "confidence_score": 0.98
+    },
+    "metadata": {
+      "agent_name": "Receipt OCR Agent",
+      "timestamp": "2024-06-13T22:10:11Z"
+    }
+  },
+  "test_passed": true
+}

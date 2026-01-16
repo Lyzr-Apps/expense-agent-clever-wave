@@ -1,0 +1,30 @@
+{
+  "agent_name": "Manager Decision Agent",
+  "agent_id": "696a33bd9ea90559bbf3e9d3",
+  "test_message": "Process manager decision: Expense ID: EXP-2024-001, Decision: APPROVED, Manager: Mike Johnson, Reasoning: Valid business expense with proper documentation, Employee Email: employee@company.com, Amount: $200.00, Category: Lodging",
+  "expected_purpose": "Process approval/rejection decision",
+  "timestamp": "2026-01-16T12:54:45.641059",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "decision": "approved",
+      "expense_id": "EXP-2024-001",
+      "amount": 200.0,
+      "category": "Lodging",
+      "reasoning": "The expense is within reasonable limits for lodging, the business purpose is valid, and all required supporting documentation has been provided. The claim adheres to company expense policy for lodging expenses.",
+      "policy_references": [
+        "Travel & Lodging Policy Section 3.2: Lodging expenses within $300 per night limit",
+        "Expense Documentation Policy Section 2.1: Submission of itemized receipts"
+      ],
+      "conditions": [],
+      "alternative_suggestions": []
+    },
+    "metadata": {
+      "agent_name": "Manager Decision Agent",
+      "timestamp": "2024-06-13T14:27:36Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"decision\": \"approved\",\n    \"expense_id\": \"EXP-2024-001\",\n    \"amount\": 200.00,\n    \"category\": \"Lodging\",\n    \"reasoning\": \"The expense is within reasonable limits for lodging, the business purpose is valid, and all required supporting documentation has been provided. The claim adheres to company expense policy for lodging expenses.\",\n    \"policy_references\": [\n      \"Travel & Lodging Policy Section 3.2: Lodging expenses within $300 per night limit\",\n      \"Expense Documentation Policy Section 2.1: Submission of itemized receipts\"\n    ],\n    \"conditions\": [],\n    \"alternative_suggestions\": []\n  },\n  \"metadata\": {\n    \"agent_name\": \"Manager Decision Agent\",\n    \"timestamp\": \"2024-06-13T14:27:36Z\"\n  }\n}"
+}

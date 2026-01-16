@@ -1,0 +1,128 @@
+{
+  "agent_name": "Employee Eligibility Agent",
+  "agent_id": "696a33799ea90559bbf3e9cd",
+  "agent_purpose": "analyzer",
+  "description": "Verifies employee-specific expense eligibility based on work location, travel status, meal allowances, and role-based permissions",
+  "response_schema": {
+    "status": "string",
+    "result": {
+      "is_eligible": "boolean",
+      "eligibility_score": "number",
+      "eligibility_checks": {
+        "employment_status_check": "string",
+        "role_permissions_check": "string",
+        "location_authorization_check": "string",
+        "travel_approval_check": "string",
+        "allowance_limit_check": "string"
+      },
+      "employee_profile": {
+        "employee_id": "string",
+        "department": "string",
+        "role": "string",
+        "employment_status": "string",
+        "work_location": "string",
+        "travel_authorized": "boolean"
+      },
+      "allowances": {
+        "daily_meal_allowance": "number",
+        "remaining_meal_allowance": "number",
+        "travel_budget_remaining": "number",
+        "category_specific_limits": {
+          "Hotel": "number"
+        }
+      },
+      "restrictions": [
+        "any"
+      ],
+      "recommendations": [
+        "string"
+      ]
+    },
+    "metadata": {
+      "agent_name": "string",
+      "timestamp": "string"
+    }
+  },
+  "example_response": {
+    "status": "success",
+    "result": {
+      "is_eligible": true,
+      "eligibility_score": 1.0,
+      "eligibility_checks": {
+        "employment_status_check": "pass",
+        "role_permissions_check": "pass",
+        "location_authorization_check": "pass",
+        "travel_approval_check": "pass",
+        "allowance_limit_check": "pass"
+      },
+      "employee_profile": {
+        "employee_id": "john_doe",
+        "department": "Sales",
+        "role": "Sales Representative",
+        "employment_status": "active",
+        "work_location": "New York Office",
+        "travel_authorized": true
+      },
+      "allowances": {
+        "daily_meal_allowance": 60,
+        "remaining_meal_allowance": 60,
+        "travel_budget_remaining": 1500,
+        "category_specific_limits": {
+          "Hotel": 200
+        }
+      },
+      "restrictions": [],
+      "recommendations": [
+        "Retain hotel invoice and submit with the expense report.",
+        "Ensure the expense report includes business trip itinerary for audit compliance."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Employee Eligibility Agent",
+      "timestamp": "2024-06-14T13:22:41Z"
+    }
+  },
+  "is_actual_tested": true,
+  "test_timestamp": "2026-01-16T12:51:13.456468",
+  "test_message_used": "Analyze this sample data for testing",
+  "actual_test_response": {
+    "status": "success",
+    "result": {
+      "is_eligible": true,
+      "eligibility_score": 1.0,
+      "eligibility_checks": {
+        "employment_status_check": "pass",
+        "role_permissions_check": "pass",
+        "location_authorization_check": "pass",
+        "travel_approval_check": "pass",
+        "allowance_limit_check": "pass"
+      },
+      "employee_profile": {
+        "employee_id": "john_doe",
+        "department": "Sales",
+        "role": "Sales Representative",
+        "employment_status": "active",
+        "work_location": "New York Office",
+        "travel_authorized": true
+      },
+      "allowances": {
+        "daily_meal_allowance": 60,
+        "remaining_meal_allowance": 60,
+        "travel_budget_remaining": 1500,
+        "category_specific_limits": {
+          "Hotel": 200
+        }
+      },
+      "restrictions": [],
+      "recommendations": [
+        "Retain hotel invoice and submit with the expense report.",
+        "Ensure the expense report includes business trip itinerary for audit compliance."
+      ]
+    },
+    "metadata": {
+      "agent_name": "Employee Eligibility Agent",
+      "timestamp": "2024-06-14T13:22:41Z"
+    }
+  },
+  "test_passed": true
+}

@@ -1,0 +1,35 @@
+{
+  "agent_name": "Policy Compliance Agent",
+  "agent_id": "696a33429ea90559bbf3e9bc",
+  "test_message": "Validate this expense: Category: Meals, Amount: $45.00, Date: 2024-01-15, Employee Level: Manager, Has Receipt: Yes",
+  "expected_purpose": "analyzer",
+  "timestamp": "2026-01-16T12:51:05.358369",
+  "is_valid_json": true,
+  "validation_errors": [],
+  "actual_response": {
+    "status": "success",
+    "result": {
+      "is_compliant": true,
+      "compliance_score": 1.0,
+      "violations": [],
+      "checks_performed": {
+        "category_limit_check": "pass",
+        "eligible_type_check": "pass",
+        "documentation_check": "pass",
+        "approval_required_check": "pass"
+      },
+      "policy_recommendations": [
+        "Continue to upload itemized receipts for all meal expenses.",
+        "Monitor daily meal expenses to remain within the $75 per day limit."
+      ],
+      "requires_manager_approval": false,
+      "max_allowed_amount": 75.0,
+      "category": "Meals"
+    },
+    "metadata": {
+      "agent_name": "Policy Compliance Agent",
+      "timestamp": "2024-06-12T14:35:20Z"
+    }
+  },
+  "raw_response": "{\n  \"status\": \"success\",\n  \"result\": {\n    \"is_compliant\": true,\n    \"compliance_score\": 1.0,\n    \"violations\": [],\n    \"checks_performed\": {\n      \"category_limit_check\": \"pass\",\n      \"eligible_type_check\": \"pass\",\n      \"documentation_check\": \"pass\",\n      \"approval_required_check\": \"pass\"\n    },\n    \"policy_recommendations\": [\n      \"Continue to upload itemized receipts for all meal expenses.\",\n      \"Monitor daily meal expenses to remain within the $75 per day limit.\"\n    ],\n    \"requires_manager_approval\": false,\n    \"max_allowed_amount\": 75.0,\n    \"category\": \"Meals\"\n  },\n  \"metadata\": {\n    \"agent_name\": \"Policy Compliance Agent\",\n    \"timestamp\": \"2024-06-12T14:35:20Z\"\n  }\n}"
+}
